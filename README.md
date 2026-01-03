@@ -10,6 +10,31 @@ This project demonstrates a **Node.js + TypeScript backend** that allows:
 
 ---
 
+## Why We Use S3 + Pre-Signed URLs
+
+1. **Save Server Bandwidth and Memory**
+
+   - Without pre-signed URLs, files would be uploaded **to your backend server first**.
+   - Backend would need to **receive the file in memory or temporary storage** and then upload to S3.
+   - This increases **server bandwidth usage** and consumes **RAM**, which is costly and limits scalability.
+
+2. **Direct Upload to S3**
+
+   - Using **pre-signed URLs**, the **frontend uploads files directly to S3**.
+   - Backend only generates a small URL, so **no large file data passes through your server**.
+   - Server only needs to save the **file key** in the database → **very lightweight**.
+
+3. **Private Storage**
+
+   - Files remain **private in S3**.
+   - Only clients with pre-signed URL can upload.
+
+4. **Scalability**
+   - Multiple users uploading simultaneously won’t overload your server.
+   - Offloads storage and bandwidth to AWS S3.
+
+---
+
 ## Features
 
 - **Private S3 bucket**: All objects are private by default.
